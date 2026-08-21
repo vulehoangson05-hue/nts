@@ -1,0 +1,61 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nts-postgres
+    environment:
+      POSTGRES_USER: nts_user
+      POSTGRES_PASSWORD: nts_password
+      POSTGRES_DB: nts_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nts_user -d nts_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nts-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: nts-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - nts-network
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nts-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - nts-network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  nts-network:
+    driver: bridge

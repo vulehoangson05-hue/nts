@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ApiKey {
+  id         String    @id @default(uuid())
+  name       String
+  keyHash    String    @unique
+  lastUsedAt DateTime?
+  isActive   Boolean   @default(true)
+  createdAt  DateTime  @default(now())
+}
+
+model SystemConfig {
+  id               Int     @id @default(1)
+  smtpHost         String?
+  smtpUser         String?
+  smtpPass         String?
+  telegramBotToken String?
+  discordBotToken  String?
+}
+
+model TestRecipient {
+  id             String   @id @default(uuid())
+  name           String
+  email          String?
+  telegramChatId String?
+  discordId      String?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}
+
+model NotificationLog {
+  id           String    @id @default(uuid())
+  traceId      String
+  channel      String
+  status       String    @default("PENDING") // PENDING | SENT | FAILED
+  errorDetail  String?
+  scheduledFor DateTime?
+  createdAt    DateTime  @default(now())
+
+  @@index([traceId])
+  @@index([status])
+  @@index([channel])
+}

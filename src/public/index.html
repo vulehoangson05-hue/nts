@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notification Service Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="brand-title">NOTIFICATION</div>
+          <div class="brand-subtitle">PUSH SERVICE</div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <button class="nav-btn active" data-tab="apikeys">
+            <span class="nav-text">API Keys</span>
+          </button>
+          <button class="nav-btn" data-tab="settings">
+            <span class="nav-text">Settings</span>
+          </button>
+          <button class="nav-btn" data-tab="broadcaster">
+            <span class="nav-text">Broadcaster</span>
+          </button>
+          <button class="nav-btn" data-tab="logs">
+            <span class="nav-text">Logs</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="theme-toggle" class="btn-theme-toggle" type="button">
+            <span class="theme-dot"></span>
+            <span id="theme-toggle-label">DARK MODE</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="main-content">
+        <!-- API Keys Tab -->
+        <section id="tab-apikeys" class="tab-content active">
+          <div class="section-header">
+            <div>
+              <h2>API Keys Management</h2>
+              <p class="section-desc">
+                Manage system access credentials and status
+              </p>
+            </div>
+            <div class="header-actions">
+              <button id="btn-generate-key" class="btn btn-primary">
+                Generate New Key
+              </button>
+              <button id="btn-clear-all-keys" class="btn btn-danger">
+                Clear All Keys
+              </button>
+            </div>
+          </div>
+          <div id="apikeys-list" class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Status</th>
+                  <th>Last Used</th>
+                  <th>Created At</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="apikeys-tbody">
+                <tr>
+                  <td colspan="5" class="loading">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Settings Tab -->
+        <section id="tab-settings" class="tab-content">
+          <div class="section-header">
+            <div>
+              <h2>System Configurations</h2>
+              <p class="section-desc">
+                Configure gateways and default notification targets
+              </p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="card">
+              <h3>SMTP Configuration</h3>
+              <form id="smtp-form">
+                <div class="form-group">
+                  <label for="smtpHost">SMTP Host</label>
+                  <input
+                    type="text"
+                    id="smtpHost"
+                    placeholder="smtp.gmail.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="smtpUser">SMTP User</label>
+                  <input
+                    type="text"
+                    id="smtpUser"
+                    placeholder="your@gmail.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="smtpPass">SMTP Password</label>
+                  <input
+                    type="password"
+                    id="smtpPass"
+                    placeholder="App password"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Save SMTP Config
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3>Bot Integration Tokens</h3>
+              <form id="bot-form">
+                <div class="form-group">
+                  <label for="telegramBotToken">Telegram Bot Token</label>
+                  <input
+                    type="text"
+                    id="telegramBotToken"
+                    placeholder="123456:ABC-DEF"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="discordBotToken">Discord Bot Token</label>
+                  <input
+                    type="text"
+                    id="discordBotToken"
+                    placeholder="Discord token"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Save Bot Config
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Test Recipients</h3>
+            <form id="recipient-form" class="recipient-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="recipient-name">Name</label>
+                  <input
+                    type="text"
+                    id="recipient-name"
+                    placeholder="Recipient name"
+                    required
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="recipient-email">Email</label>
+                  <input
+                    type="email"
+                    id="recipient-email"
+                    placeholder="email@example.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="recipient-telegram">Telegram Chat ID</label>
+                  <input
+                    type="text"
+                    id="recipient-telegram"
+                    placeholder="123456789"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="recipient-discord">Discord ID</label>
+                  <input
+                    type="text"
+                    id="recipient-discord"
+                    placeholder="Discord ID"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Add Recipient
+                </button>
+              </div>
+            </form>
+            <div id="recipients-list" class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Telegram</th>
+                    <th>Discord</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recipients-tbody">
+                  <tr>
+                    <td colspan="5" class="loading">Loading...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Broadcaster Tab -->
+        <section id="tab-broadcaster" class="tab-content">
+          <div class="section-header">
+            <div>
+              <h2>Dispatch Notification</h2>
+              <p class="section-desc">
+                Broadcast messages across configured communication channels
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <form id="broadcast-form">
+              <div class="form-group">
+                <label for="broadcast-header">Header / Title (Optional)</label>
+                <input
+                  type="text"
+                  id="broadcast-header"
+                  placeholder="System Warning Alert"
+                />
+              </div>
+              <div class="form-group">
+                <label for="broadcast-content">Message Content</label>
+                <textarea
+                  id="broadcast-content"
+                  rows="5"
+                  placeholder="Enter notification message payload..."
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label-title">Target Channels</label>
+                <div class="channel-selector-grid">
+                  <label class="channel-card">
+                    <input
+                      type="checkbox"
+                      name="channel"
+                      value="EMAIL"
+                      checked
+                    />
+                    <div class="channel-content">
+                      <div class="channel-header">
+                        <span class="channel-name">EMAIL</span>
+                        <span class="custom-indicator"></span>
+                      </div>
+                      <span class="channel-sub">SMTP Service Target</span>
+                    </div>
+                  </label>
+
+                  <label class="channel-card">
+                    <input
+                      type="checkbox"
+                      name="channel"
+                      value="TELEGRAM"
+                      checked
+                    />
+                    <div class="channel-content">
+                      <div class="channel-header">
+                        <span class="channel-name">TELEGRAM</span>
+                        <span class="custom-indicator"></span>
+                      </div>
+                      <span class="channel-sub">Bot API Gateway</span>
+                    </div>
+                  </label>
+
+                  <label class="channel-card">
+                    <input
+                      type="checkbox"
+                      name="channel"
+                      value="DISCORD"
+                      checked
+                    />
+                    <div class="channel-content">
+                      <div class="channel-header">
+                        <span class="channel-name">DISCORD</span>
+                        <span class="custom-indicator"></span>
+                      </div>
+                      <span class="channel-sub">Webhook Channel</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="scheduledAt">Schedule Dispatch (Optional)</label>
+                <input type="datetime-local" id="scheduledAt" />
+                <div id="countdown" class="countdown"></div>
+                <div
+                  id="schedule-error"
+                  class="error-text"
+                  style="display: none"
+                ></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-large">
+                Send Notification
+              </button>
+            </form>
+            <div
+              id="broadcast-result"
+              class="result-box"
+              style="display: none"
+            ></div>
+          </div>
+        </section>
+
+        <!-- Logs Tab -->
+        <section id="tab-logs" class="tab-content">
+          <div class="section-header">
+            <div>
+              <h2>Audit Logs</h2>
+              <p class="section-desc">
+                Track and search system delivery history
+              </p>
+            </div>
+
+            <div class="search-filter-bar">
+              <div class="search-input-wrapper">
+                <input
+                  type="text"
+                  id="log-traceId"
+                  placeholder="Enter Trace ID to query..."
+                />
+              </div>
+              <div class="filter-select-wrapper">
+                <select id="log-status">
+                  <option value="">STATUS: ALL</option>
+                  <option value="PENDING">PENDING</option>
+                  <option value="SENT">SENT</option>
+                  <option value="FAILED">FAILED</option>
+                </select>
+              </div>
+              <button id="btn-search-logs" class="btn btn-search-cta">
+                Execute Query
+              </button>
+            </div>
+          </div>
+
+          <div id="logs-list" class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>TraceId</th>
+                  <th>Channel</th>
+                  <th>Status</th>
+                  <th>Scheduled For</th>
+                  <th>Created At</th>
+                </tr>
+              </thead>
+              <tbody id="logs-tbody">
+                <tr>
+                  <td colspan="5" class="loading">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="btn-prev-page" class="btn btn-secondary">Prev</button>
+            <span id="page-info">Page 1</span>
+            <button id="btn-next-page" class="btn btn-secondary">Next</button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modals UI System -->
+    <div id="key-modal" class="modal" style="display: none">
+      <div class="modal-content modal-dialog">
+        <span class="modal-close" onclick="closeKeyModal()">&times;</span>
+        <h3 style="color: var(--text-main)">New API Key Generated</h3>
+        <p class="modal-desc">Save this key now. It will not be shown again.</p>
+
+        <!-- Khung hiển thị API Key nổi bật -->
+        <div class="key-display-container">
+          <code id="new-key-value" class="key-display-value"></code>
+          <button id="btn-copy-key" class="btn btn-primary btn-sm">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="error-modal" class="modal" style="display: none">
+      <div class="modal-content">
+        <span class="modal-close" onclick="closeErrorModal()">&times;</span>
+        <h3>Error Details</h3>
+        <pre id="error-detail-content"></pre>
+      </div>
+    </div>
+
+    <!-- Custom Confirm / Alert Dialog Modal -->
+    <div id="confirm-modal" class="modal" style="display: none">
+      <div class="modal-content modal-dialog">
+        <h3 id="confirm-title">Xác nhận thao tác</h3>
+        <p id="confirm-message" class="modal-desc"></p>
+        <div class="modal-actions">
+          <button id="btn-confirm-cancel" class="btn btn-secondary">
+            Hủy bỏ
+          </button>
+          <button id="btn-confirm-submit" class="btn btn-danger">
+            Xác nhận
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/js/utils/api.js"></script>
+    <script src="/js/dashboard.js"></script>
+    <script src="/js/tabs/apikeys.tab.js"></script>
+    <script src="/js/tabs/settings.tab.js"></script>
+    <script src="/js/tabs/broadcaster.tab.js"></script>
+    <script src="/js/tabs/logs.tab.js"></script>
+  </body>
+</html>
